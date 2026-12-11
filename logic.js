@@ -39,9 +39,14 @@ function createKhata(savedData) {
   // R2 + R3: record udhaar for a known customer, whole rupees only.
   function addUdhaar(phone, amount, date) {
     var p = (phone != null) ? String(phone).trim() : "";
-    if (!findCustomer(p)) return { ok: false, error: "There is no customer with phone number " + p + "." };
+    var customer = findCustomer(p);
+    if (!customer) return { ok: false, error: "There is no customer with phone number " + p + "." };
     if (typeof amount !== "number" || !isFinite(amount) || Math.floor(amount) !== amount || amount <= 0) {
       return { ok: false, error: "Udhaar amount must be a whole number of rupees above 0." };
+    }
+    // R4: the balance may not go above the limit; exactly at the limit is allowed.
+    if (getBalance(p) + amount > customer.limit) {
+      return { ok: false, error: "This udhaar would go above the limit of Rs " + customer.limit + ". Balance is Rs " + getBalance(p) + "." };
     }
     data.udhaar.push({ phone: p, amount: amount, date: date });
     return { ok: true };
