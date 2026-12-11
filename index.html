@@ -1,8 +1,78 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><title>Mini Khata</title></head>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Mini Khata</title>
+<style>
+  body { font: 16px/1.5 Arial, sans-serif; max-width: 760px; margin: 24px auto; padding: 0 14px; color: #1c2b2d; background: #f7f9f8; }
+  h1 { color: #0b6b53; margin-bottom: 4px; }
+  .tagline { margin-top: 0; color: #5b6b67; }
+  section { background: #fff; border: 1px solid #dfe7e4; border-radius: 8px; padding: 14px 16px; margin: 14px 0; }
+  h2 { margin-top: 0; font-size: 18px; }
+  form { display: flex; flex-wrap: wrap; gap: 8px; }
+  input, button { font: inherit; padding: 8px 10px; border-radius: 6px; border: 1px solid #c8d4d0; }
+  input { flex: 1 1 140px; min-width: 0; }
+  button { background: #0b6b53; color: #fff; border: 0; cursor: pointer; }
+  button:hover { background: #095a45; }
+  .message { padding: 10px 14px; border-radius: 6px; margin: 12px 0; }
+  .message.error { background: #fbe0dc; color: #8a1f16; border: 1px solid #f0b7b0; }
+  .message.ok { background: #dff3e6; color: #14563c; border: 1px solid #b3e2c8; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e6ecea; }
+  th { background: #eef4f2; }
+  td.balance { font-weight: bold; }
+  #empty-note { color: #5b6b67; font-style: italic; }
+</style>
+</head>
 <body>
   <h1>Mini Khata</h1>
-  <p>Not built yet. Write the specs first.</p>
+  <p class="tagline">Who owes me how much?</p>
+
+  <div id="message" class="message" hidden></div>
+
+  <section>
+    <h2>Add customer</h2>
+    <form id="customer-form" novalidate>
+      <input type="text" id="customer-name" placeholder="Name">
+      <input type="text" id="customer-phone" placeholder="Phone number">
+      <input type="number" id="customer-limit" placeholder="Udhaar limit (Rs)" step="1">
+      <button type="submit">Add customer</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Add udhaar</h2>
+    <form id="udhaar-form" novalidate>
+      <input type="text" id="udhaar-phone" placeholder="Phone number">
+      <input type="number" id="udhaar-amount" placeholder="Amount (Rs)" step="1">
+      <input type="date" id="udhaar-date">
+      <button type="submit">Add udhaar</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Receive payment</h2>
+    <form id="payment-form" novalidate>
+      <input type="text" id="payment-phone" placeholder="Phone number">
+      <input type="number" id="payment-amount" placeholder="Amount (Rs)" step="1">
+      <input type="date" id="payment-date">
+      <button type="submit">Receive payment</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Customers</h2>
+    <table>
+      <thead>
+        <tr><th>Name</th><th>Phone</th><th>Limit</th><th>Balance</th></tr>
+      </thead>
+      <tbody id="customer-rows"></tbody>
+    </table>
+    <p id="empty-note">No customers yet.</p>
+  </section>
+
+  <script src="logic.js"></script>
+  <script src="ui.js"></script>
 </body>
 </html>
