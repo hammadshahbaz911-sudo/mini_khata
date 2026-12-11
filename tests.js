@@ -37,3 +37,11 @@ test("X1 (R1) A customer with an empty name is refused with a message", () => {
 test("X2 (R1) A limit of 0 is refused with a message", () => {
   const k = createKhata(); refused(k.addCustomer({ name: "Ali", phone: "0300-9", limit: 0 }), "Limit 0"); equal(k.getData().customers.length, 0, "Customers");
 });
+
+// Task 3 checks (R2, R3)
+test("X3 (R3) Udhaar for an unknown phone number is refused with a message", () => {
+  const k = shop(); refused(k.addUdhaar("0300-7", 500, "2026-12-01"), "Unknown phone"); equal(k.getBalance("0300-7"), 0, "Balance");
+});
+test("X4 (R2) An amount with paise (100.5) is refused with a message", () => {
+  const k = shop(); refused(k.addUdhaar("0300-1", 100.5, "2026-12-01"), "100.5"); equal(k.getBalance("0300-1"), 0, "Balance");
+});
