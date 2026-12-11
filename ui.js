@@ -1,7 +1,30 @@
 // ui.js: buttons, messages and rendering. The rules live in logic.js.
 // This file never decides a rule itself - it only shows what logic.js answers.
 
-var khata = createKhata();
+// R7: one key in localStorage holds everything we save.
+var STORAGE_KEY = "mini-khata-v1";
+
+// Load saved data on open. Missing or unreadable data -> start empty, never crash.
+function loadKhata() {
+  try {
+    var raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return createKhata();
+    return createKhata(JSON.parse(raw));
+  } catch (e) {
+    return createKhata();
+  }
+}
+
+// Save after every accepted action.
+function saveKhata() {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(khata.getData()));
+  } catch (e) {
+    // Storage unavailable (e.g. private mode): keep working in memory, do not crash.
+  }
+}
+
+var khata = loadKhata();
 
 // Turn a form value into a number, or NaN when it is empty.
 function numberOrNaN(value) {
@@ -53,7 +76,7 @@ document.getElementById("customer-form").addEventListener("submit", function (e)
     limit: numberOrNaN(document.getElementById("customer-limit").value)
   });
   showResult(result, "Customer added.");
-  if (result.ok) { this.reset(); render(); }   // on refusal: nothing changes
+  if (result.ok) { this.reset(); saveKhata(); render(); }   // on refusal: nothing changes
 });
 
 document.getElementById("udhaar-form").addEventListener("submit", function (e) {
@@ -64,7 +87,7 @@ document.getElementById("udhaar-form").addEventListener("submit", function (e) {
     document.getElementById("udhaar-date").value
   );
   showResult(result, "Udhaar added.");
-  if (result.ok) { this.reset(); document.getElementById("udhaar-date").value = todayString(); render(); }
+  if (result.ok) { this.reset(); document.getElementById("udhaar-date").value = todayString(); saveKhata(); render(); }
 });
 
 document.getElementById("payment-form").addEventListener("submit", function (e) {
@@ -75,7 +98,7 @@ document.getElementById("payment-form").addEventListener("submit", function (e) 
     document.getElementById("payment-date").value
   );
   showResult(result, "Payment received.");
-  if (result.ok) { this.reset(); document.getElementById("payment-date").value = todayString(); render(); }
+  if (result.ok) { this.reset(); document.getElementById("payment-date").value = todayString(); saveKhata(); render(); }
 });
 
 // Start: date fields show today, table shows what we have.
