@@ -29,3 +29,11 @@ test("T8 (R3) Two customers have separate balances", () => {
 
 // MY TESTS (write these after the client change)
 // test("T9 (R8) ...", () => { ... });
+
+// Task 2 checks (R1, R6)
+test("X1 (R1) A customer with an empty name is refused with a message", () => {
+  const k = createKhata(); refused(k.addCustomer({ name: "  ", phone: "0300-9", limit: 1000 }), "Empty name"); equal(k.getData().customers.length, 0, "Customers");
+});
+test("X2 (R1) A limit of 0 is refused with a message", () => {
+  const k = createKhata(); refused(k.addCustomer({ name: "Ali", phone: "0300-9", limit: 0 }), "Limit 0"); equal(k.getData().customers.length, 0, "Customers");
+});
