@@ -52,6 +52,21 @@ function createKhata(savedData) {
     return { ok: true };
   }
 
+  // R2 + R5 + R6: record a payment, whole rupees only, never more than the balance.
+  function addPayment(phone, amount, date) {
+    var p = (phone != null) ? String(phone).trim() : "";
+    var customer = findCustomer(p);
+    if (!customer) return { ok: false, error: "There is no customer with phone number " + p + "." };
+    if (typeof amount !== "number" || !isFinite(amount) || Math.floor(amount) !== amount || amount <= 0) {
+      return { ok: false, error: "Payment amount must be a whole number of rupees above 0." };
+    }
+    if (amount > getBalance(p)) {
+      return { ok: false, error: "A payment cannot be more than the balance of Rs " + getBalance(p) + "." };
+    }
+    data.payments.push({ phone: p, amount: amount, date: date });
+    return { ok: true };
+  }
+
   // R3: balance = all udhaar minus all payments for this phone.
   function getBalance(phone) {
     var p = (phone != null) ? String(phone).trim() : "";
@@ -73,6 +88,7 @@ function createKhata(savedData) {
   return {
     addCustomer: addCustomer,
     addUdhaar: addUdhaar,
+    addPayment: addPayment,
     getBalance: getBalance,
     getData: getData
   };

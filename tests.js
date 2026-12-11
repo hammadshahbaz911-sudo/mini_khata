@@ -45,3 +45,8 @@ test("X3 (R3) Udhaar for an unknown phone number is refused with a message", () 
 test("X4 (R2) An amount with paise (100.5) is refused with a message", () => {
   const k = shop(); refused(k.addUdhaar("0300-1", 100.5, "2026-12-01"), "100.5"); equal(k.getBalance("0300-1"), 0, "Balance");
 });
+
+// Task 5 checks (R2, R5, R6)
+test("X5 (R2) A payment of 0 is refused with a message", () => {
+  const k = shop(); k.addUdhaar("0300-1", 1000, "2026-12-01"); refused(k.addPayment("0300-1", 0, "2026-12-02"), "Payment 0"); equal(k.getBalance("0300-1"), 1000, "Balance");
+});
