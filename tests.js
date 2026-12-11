@@ -50,3 +50,11 @@ test("X4 (R2) An amount with paise (100.5) is refused with a message", () => {
 test("X5 (R2) A payment of 0 is refused with a message", () => {
   const k = shop(); k.addUdhaar("0300-1", 1000, "2026-12-01"); refused(k.addPayment("0300-1", 0, "2026-12-02"), "Payment 0"); equal(k.getBalance("0300-1"), 1000, "Balance");
 });
+
+// Task 6 checks (R3): udhaar and payments of two customers stay separate
+test("X6 (R3) Two customers with udhaar and payments keep separate balances", () => {
+  const k = shop(); accepted(k.addCustomer({ name: "Sara", phone: "0300-2", limit: 3000 }));
+  k.addUdhaar("0300-1", 1500, "2026-12-01"); k.addPayment("0300-1", 500, "2026-12-02");
+  k.addUdhaar("0300-2", 800, "2026-12-01"); k.addPayment("0300-2", 300, "2026-12-02");
+  equal(k.getBalance("0300-1"), 1000, "Ahmed"); equal(k.getBalance("0300-2"), 500, "Sara");
+});
